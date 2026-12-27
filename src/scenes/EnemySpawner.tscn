@@ -1,0 +1,22 @@
+[gd_scene load_steps=8 format=3 uid="uid://dmpk854c0ccuv"]
+
+[ext_resource type="Script" path="res://src/scripts/EnemySpawner.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dwivl2hksvdxf" path="res://src/scenes/EnemyR1.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bfaswowjjtsgu" path="res://src/scenes/EnemyT1.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://digy0ca20s2an" path="res://src/scenes/EnemyD1.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://cqeykjvwsfw45" path="res://src/scenes/EnemyLM1.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://bb1hwjr0yeygq" path="res://src/scenes/EnemyWS1.tscn" id="6"]
+[ext_resource type="FontFile" uid="uid://ynb8gqre0c22" path="res://assets/fonts/easvhs/easvhs.ttf" id="7"]
+
+[node name="EnemySpawner" type="Node3D"]
+script = ExtResource("1")
+sources = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")]
+
+[node name="Marker3D" type="Marker3D" parent="."]
+
+[node name="Gizmos" type="Label3D" parent="."]
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+text = "R1"
+font = ExtResource("7")

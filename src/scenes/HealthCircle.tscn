@@ -1,0 +1,249 @@
+[gd_scene load_steps=26 format=3 uid="uid://dml6wd1nx1mc7"]
+
+[ext_resource type="Script" path="res://src/scripts/HealthCircle.gd" id="1"]
+[ext_resource type="Shader" uid="uid://bgahlgxidvdje" path="res://src/shaders/progress_circle.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://xw81j7k3arge" path="res://assets/textures/custom/circle_1.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bnrhw4bh2ta2e" path="res://assets/textures/custom/circle_2.png" id="4"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_s6gbx"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2wysl"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("2")
+shader_parameter/albedo = Color(1, 1, 1, 0.980392)
+shader_parameter/flip = false
+shader_parameter/fill = 1.0
+shader_parameter/texture = ExtResource("3")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w0dw0"]
+load_path = "res://.godot/imported/mask_1.png-92c33a30613ef260d47a7a63d119c909.bptc.ctex"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_w4jtn"]
+expanded_output_ports = [0]
+texture = SubResource("CompressedTexture2D_w0dw0")
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_ovi4s"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 2
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_siggv"]
+default_input_values = [0, Quaternion(0, 0, 0, 0)]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeStep" id="VisualShaderNodeStep_77c8m"]
+output_port_for_preview = 0
+default_input_values = [0, 0.0, 1, 1.0]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_gnn3b"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_2af8n"]
+parameter_name = "fill"
+hint = 1
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_scobg"]
+expanded_output_ports = [0]
+parameter_name = "albedo"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_a5jh3"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 2
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_1r3l7"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_ek6jf"]
+default_input_values = [0, Quaternion(0, 0, 0, 0)]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_35da7"]
+parameter_name = "flip"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_lo4w7"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 2
+operator = 1
+
+[sub_resource type="VisualShaderNodeVectorFunc" id="VisualShaderNodeVectorFunc_dlbfk"]
+output_port_for_preview = 0
+default_input_values = [0, Quaternion(0, 0, 0, 0)]
+op_type = 2
+function = 4
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_w4tmn"]
+parameter_name = "texture"
+texture_filter = 1
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_lnvi6"]
+source = 5
+
+[sub_resource type="VisualShaderNodeBillboard" id="VisualShaderNodeBillboard_mhjys"]
+
+[sub_resource type="VisualShader" id="VisualShader_lf1fo"]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_lambert, specular_schlick_ggx, depth_test_disabled, unshaded;
+
+uniform vec4 albedo : source_color = vec4(1.000000, 1.000000, 1.000000, 1.000000);
+uniform sampler2D texture : filter_nearest;
+uniform bool flip = false;
+uniform sampler2D tex_frg_15;
+uniform float fill : hint_range(0, 1) = 1;
+
+
+
+void vertex() {
+	mat4 n_out2p0;
+// GetBillboardMatrix:2
+	{
+		mat4 __mvm = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+		n_out2p0 = __mvm;
+	}
+
+
+// Output:0
+	MODELVIEW_MATRIX = n_out2p0;
+
+
+}
+
+void fragment() {
+// ColorParameter:21
+	vec4 n_out21p0 = albedo;
+	float n_out21p4 = n_out21p0.a;
+
+
+	vec4 n_out6p0;
+// Texture2D:6
+	n_out6p0 = texture(texture, UV);
+
+
+// BooleanParameter:27
+	bool n_out27p0 = flip;
+
+
+// Texture2D:15
+	vec4 n_out15p0 = texture(tex_frg_15, UV);
+
+
+// VectorOp:28
+	vec4 n_out28p0 = vec4(n_out27p0 ? 1.0 : 0.0) - n_out15p0;
+
+
+// VectorFunc:29
+	vec4 n_out29p0 = abs(n_out28p0);
+
+
+// VectorDecompose:25
+	float n_out25p0 = n_out29p0.x;
+	float n_out25p1 = n_out29p0.y;
+	float n_out25p2 = n_out29p0.z;
+	float n_out25p3 = n_out29p0.w;
+
+
+// FloatParameter:20
+	float n_out20p0 = fill;
+
+
+// Step:18
+	float n_out18p0 = step(n_out25p0, n_out20p0);
+
+
+// VectorOp:16
+	vec4 n_out16p0 = n_out6p0 * vec4(n_out18p0);
+
+
+// VectorOp:22
+	vec4 n_out22p0 = n_out21p0 * n_out16p0;
+
+
+// VectorDecompose:17
+	float n_out17p0 = n_out6p0.x;
+	float n_out17p1 = n_out6p0.y;
+	float n_out17p2 = n_out6p0.z;
+	float n_out17p3 = n_out6p0.w;
+
+
+// FloatOp:19
+	float n_out19p0 = n_out17p3 * n_out18p0;
+
+
+// FloatOp:23
+	float n_out23p0 = n_out21p4 * n_out19p0;
+
+
+// Output:0
+	ALBEDO = vec3(n_out22p0.xyz);
+	ALPHA = n_out23p0;
+
+
+}
+"
+modes/cull = 2
+flags/depth_test_disabled = true
+flags/unshaded = true
+nodes/vertex/0/position = Vector2(400, 160)
+nodes/vertex/2/node = SubResource("VisualShaderNodeBillboard_mhjys")
+nodes/vertex/2/position = Vector2(180, 280)
+nodes/vertex/connections = PackedInt32Array(2, 0, 0, 10)
+nodes/fragment/0/position = Vector2(980, 180)
+nodes/fragment/5/node = SubResource("VisualShaderNodeTexture2DParameter_w4tmn")
+nodes/fragment/5/position = Vector2(-340, 200)
+nodes/fragment/6/node = SubResource("VisualShaderNodeTexture_lnvi6")
+nodes/fragment/6/position = Vector2(80, 240)
+nodes/fragment/15/node = SubResource("VisualShaderNodeTexture_w4jtn")
+nodes/fragment/15/position = Vector2(-860, 600)
+nodes/fragment/16/node = SubResource("VisualShaderNodeVectorOp_ovi4s")
+nodes/fragment/16/position = Vector2(319.953, 416.368)
+nodes/fragment/17/node = SubResource("VisualShaderNodeVectorDecompose_siggv")
+nodes/fragment/17/position = Vector2(365.34, 208.466)
+nodes/fragment/18/node = SubResource("VisualShaderNodeStep_77c8m")
+nodes/fragment/18/position = Vector2(60, 680)
+nodes/fragment/19/node = SubResource("VisualShaderNodeFloatOp_gnn3b")
+nodes/fragment/19/position = Vector2(520, 600)
+nodes/fragment/20/node = SubResource("VisualShaderNodeFloatParameter_2af8n")
+nodes/fragment/20/position = Vector2(-220, 780)
+nodes/fragment/21/node = SubResource("VisualShaderNodeColorParameter_scobg")
+nodes/fragment/21/position = Vector2(480, 20)
+nodes/fragment/22/node = SubResource("VisualShaderNodeVectorOp_a5jh3")
+nodes/fragment/22/position = Vector2(700, 140)
+nodes/fragment/23/node = SubResource("VisualShaderNodeFloatOp_1r3l7")
+nodes/fragment/23/position = Vector2(768.364, 416.465)
+nodes/fragment/25/node = SubResource("VisualShaderNodeVectorDecompose_ek6jf")
+nodes/fragment/25/position = Vector2(-240, 640)
+nodes/fragment/27/node = SubResource("VisualShaderNodeBooleanParameter_35da7")
+nodes/fragment/27/position = Vector2(-880, 440)
+nodes/fragment/28/node = SubResource("VisualShaderNodeVectorOp_lo4w7")
+nodes/fragment/28/position = Vector2(-620, 580)
+nodes/fragment/29/node = SubResource("VisualShaderNodeVectorFunc_dlbfk")
+nodes/fragment/29/position = Vector2(-433.774, 602.097)
+nodes/fragment/connections = PackedInt32Array(5, 0, 6, 2, 6, 0, 16, 0, 6, 0, 17, 0, 18, 0, 16, 1, 17, 3, 19, 0, 18, 0, 19, 1, 20, 0, 18, 1, 21, 0, 22, 0, 16, 0, 22, 1, 22, 0, 0, 0, 21, 4, 23, 0, 19, 0, 23, 1, 23, 0, 0, 1, 25, 0, 18, 0, 29, 0, 25, 0, 15, 0, 28, 1, 28, 0, 29, 0, 27, 0, 28, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rxx1q"]
+render_priority = -1
+next_pass = null
+shader = SubResource("VisualShader_lf1fo")
+shader_parameter/albedo = Color(0.607843, 0.607843, 0.607843, 0.392157)
+shader_parameter/flip = false
+shader_parameter/fill = 1.0
+shader_parameter/texture = ExtResource("4")
+
+[node name="HealthCircle" type="Node3D"]
+script = ExtResource("1")
+low_health_color = Color(1, 0.254902, 0.2, 1)
+normal_health_color = Color(1, 1, 1, 0.980392)
+
+[node name="Circle" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_s6gbx")
+surface_material_override/0 = SubResource("ShaderMaterial_2wysl")
+
+[node name="Circle2" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_s6gbx")
+surface_material_override/0 = SubResource("ShaderMaterial_rxx1q")

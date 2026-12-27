@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://ovnxb3naabir"]
+
+[ext_resource type="Script" path="res://src/scripts/EnemySpawnerManager.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://nuhkna4lrfsa" path="res://src/scenes/SpawnEffect.tscn" id="2"]
+
+[node name="EnemySpawnerManager" type="Node"]
+script = ExtResource("1")
+spawn_effect_scene = ExtResource("2")
+
+[node name="Waves" type="Node" parent="."]
+
+[node name="Wave1" type="Node3D" parent="Waves"]
+
+[node name="Wave2" type="Node3D" parent="Waves"]
+visible = false
+
+[node name="Wave3" type="Node3D" parent="Waves"]
+visible = false
+
+[node name="Wave4" type="Node3D" parent="Waves"]
+visible = false
+
+[node name="Wave5" type="Node3D" parent="Waves"]
+visible = false
+
+[node name="Wave6" type="Node3D" parent="Waves"]
+visible = false
+
+[node name="Wave7" type="Node3D" parent="Waves"]
+visible = false
+
+[node name="Wave8" type="Node3D" parent="Waves"]
+visible = false
+
+[node name="Wave9" type="Node3D" parent="Waves"]
+visible = false
+
+[node name="Wave10" type="Node3D" parent="Waves"]
+visible = false
+
+[node name="Query" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="WaveDelay" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Query" to="." method="_on_query_timeout" flags=18]
+[connection signal="timeout" from="WaveDelay" to="." method="_on_wave_delay_timeout" flags=18]

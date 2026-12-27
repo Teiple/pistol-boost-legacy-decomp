@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccfsuhbn48vsc"]
+
+[ext_resource type="Script" path="res://src/scripts/powerups/PowerupManager.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://ckj7g6n1rvfvk" path="res://src/scenes/powerups/RepairTool.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://d0udryq5yyk3l" path="res://src/scenes/powerups/Powerup1.tscn" id="3"]
+
+[node name="PowerupManager" type="Node"]
+script = ExtResource("1")
+drop_rate = 0.5
+powerup_scenes = [ExtResource("2"), ExtResource("3")]

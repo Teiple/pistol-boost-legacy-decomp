@@ -1,0 +1,115 @@
+GDRE Tools v2.6.3
+Fedora Linux 42 (Workstation Edition), Intel(R) HD Graphics 4400 (HSW GT2), vulkan
+Opening file: ~/Downloads/PistolBoost_win1.0.0/PistolBoost.pck
+Guessing bytecode revision from engine version: 4.1.1 (rev 0x77af6ca)
+Loaded 213 imported files
+ERROR: Could not load dotnet assembly: Assembly file 'ProjectB1.dll' not found in any directory in /home/hongphuc/Downloads/PistolBoost_win1.0.0
+   at: load_project_dotnet_assembly (modules/gdsdecomp/utility/gdre_settings.cpp:2882)
+WARNING: Could not load C# assembly, not able to decompile C# scripts...
+   at: _project_post_load (modules/gdsdecomp/utility/gdre_settings.cpp:834)
+Detected Engine Version: 4.1.1
+Detected Bytecode Revision: 4.3.0-stable (77af6ca)
+Verified 550 files, no errors detected!
+Extracted 550 files, no errors detected!
+Recreating plugin configs...
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     0
+Scripts not decompiled:                 9
+Imported resources for export session:  213
+Successfully converted:                 198
+Lossy:                                  60
+Rewrote metadata:                       86
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     15
+-------------
+
+------
+
+The following native plugins failed to have their libraries copied:
+debug_draw_3d
+------
+
+The following scripts were not decompiled:
+res://addons/debug_draw_3d/csharp/DebugDrawGeneratedAPI.cs
+res://addons/qodot/src/core/GeoGenerator.cs
+res://addons/qodot/src/core/MapData.cs
+res://addons/qodot/src/core/MapParser.cs
+res://addons/qodot/src/core/Qodot.cs
+res://addons/qodot/src/core/SurfaceGatherer.cs
+res://addons/qodot/src/core/Types.cs
+res://addons/qodot/src/import_plugins/QuakeWadImportPlugin.cs
+res://examples_dd3d/DebugDrawDemoSceneCS.cs
+------
+
+Failed conversions:
+* res://addons/qodot/example_scenes/0-visuals/2-materials/2-materials.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/0-visuals/5-baked-lighting/5-baked-lighting.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/0-visuals/1-textures/1-textures.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/1-interactivity/4-advanced-signal-wiring/4-advanced-signal-wiring.map
+  * Map data is empty, skipping export
+
+* res://src/levels/test.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/1-interactivity/2-worldspawn-layers/2-worldspawn-layers.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/1-interactivity/0-point-entities/0-point-entities.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/0-visuals/3-auto-pbr/3-auto-pbr.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/1-interactivity/1-brush-entities/1-brush-entities.map
+  * Map data is empty, skipping export
+
+* res://src/levels/autosave/test.1.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/0-visuals/0-structural-geometry/0-structural-geometry.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/2-miscallaneous/1-runtime-map-building/1-runtime-map-building.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/0-visuals/4-special-textures/4-special-textures.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/1-interactivity/3-basic-signal-wiring/3-basic-signal-wiring.map
+  * Map data is empty, skipping export
+
+* res://addons/qodot/example_scenes/2-miscallaneous/0-trenchbroom-group-hierarchy/0-trenchbroom-group-hierarchy.map
+  * Map data is empty, skipping export
+
+
+
+
+---------------------------------IMPORTANT NOTES----------------------------------
+
+
+Missing GDExtension Libraries:
+The following GDExtension addons could not be found for your platform.
+Tip: Try finding the plugin in the Godot Asset Library or Github.
+
+ - debug_draw_3d
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.1.1 (Mono) to edit the project.
+
+*******************************************************************************
+

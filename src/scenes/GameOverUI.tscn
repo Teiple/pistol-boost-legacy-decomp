@@ -1,0 +1,129 @@
+[gd_scene load_steps=7 format=3 uid="uid://cdcedyqoi1ycg"]
+
+[ext_resource type="Script" path="res://src/scripts/GameOverUI.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://ynb8gqre0c22" path="res://assets/fonts/easvhs/easvhs.ttf" id="2"]
+[ext_resource type="Texture2D" uid="uid://vdlix78sjnbx" path="res://assets/textures/custom/rect_1.png" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pq8bb"]
+bg_color = Color(0.172549, 0.298039, 0.466667, 0.588235)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n8bmg"]
+bg_color = Color(0.639216, 0.286275, 0.227451, 0.588235)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fkjaq"]
+texture = ExtResource("3")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.109804, 0.219608, 0.227451, 1)
+
+[node name="GameOverUI" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="GameOverLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -121.0
+offset_right = 170.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2")
+theme_override_font_sizes/normal_font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_pq8bb")
+bbcode_enabled = true
+text = "
+[center][font_size=30]Game Over[/font_size]
+Bots destroyed: %d
+Waves completed: %d
+Completion time: %.1f s
+
+Total score: %d pts
+
+[/center]"
+scroll_active = false
+
+[node name="HighScoreLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -183.0
+offset_right = 170.0
+offset_bottom = -123.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2")
+theme_override_font_sizes/normal_font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_n8bmg")
+bbcode_enabled = true
+text = "[center][font_size=8]
+[/font_size] No high scores have been recorded yet."
+fit_content = true
+scroll_active = false
+
+[node name="RestartButton" type="Button" parent="."]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = 103.0
+offset_right = -20.0
+offset_bottom = 138.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_fkjaq")
+text = "Restart
+"
+
+[node name="QuitButton" type="Button" parent="."]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 14.0
+offset_top = 103.0
+offset_right = 112.0
+offset_bottom = 138.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_fkjaq")
+text = "Quit"
+
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed" flags=18]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed" flags=18]

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dx3gstc3xeupq"]
+
+[ext_resource type="PackedScene" uid="uid://cwm3qcoyurgtg" path="res://assets/models/machine_1.glb" id="1"]
+
+[node name="Robot" type="Node3D"]
+
+[node name="machine_1" parent="." instance=ExtResource("1")]

@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3 uid="uid://ty73mkynth68"]
+
+[ext_resource type="Script" path="res://src/scripts/EffectSpawner.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://c2ggsp1d8fx56" path="res://src/scenes/HitEffect.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bdm0yi4hlo6ln" path="res://src/scenes/ExplosionEffect.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://bsu03b7yyhy68" path="res://src/scenes/HitEffect2.tscn" id="4"]
+
+[node name="EffectSpawner" type="Node"]
+script = ExtResource("1")
+scene_dictionary = {
+"ExplosionEffect": 1,
+"HitEffect": 0,
+"HitEffect2": 2
+}
+scene_resources = [ExtResource("2"), ExtResource("3"), ExtResource("4")]

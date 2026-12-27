@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bv6gewfmsjk00"]
+
+[ext_resource type="Script" path="res://src/scripts/BulletTrail.gd" id="1"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_33rnu"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 1.0
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dumr1"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+
+[node name="BulletTrail" type="Node3D"]
+script = ExtResource("1")
+disappear_speed = 20.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, -1, 1, -4.37114e-08, 0, -4.37114e-08, -1, -4.37114e-08, 0, 0, -0.5)
+mesh = SubResource("CylinderMesh_33rnu")
+surface_material_override/0 = SubResource("StandardMaterial3D_dumr1")

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cienyeu3yt7mw"]
+
+[ext_resource type="Script" path="res://src/scripts/components/PlayerTouchDamagingComponent.gd" id="1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5wc10"]
+
+[node name="PlayerTouchDamagingComponent" type="ShapeCast3D"]
+enabled = false
+shape = SubResource("SphereShape3D_5wc10")
+target_position = Vector3(0, 0, 0)
+collision_mask = 168
+script = ExtResource("1")
+touch_force = 7.0
+
+[node name="CoolDown" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true

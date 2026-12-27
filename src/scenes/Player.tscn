@@ -1,0 +1,304 @@
+[gd_scene load_steps=32 format=3 uid="uid://caq62ygw2jvld"]
+
+[ext_resource type="Script" path="res://src/scripts/Player.gd" id="1"]
+[ext_resource type="Script" path="res://src/scripts/CameraFollow.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://d3bwmyhboxvrk" path="res://assets/models/weapon_1.glb" id="3"]
+[ext_resource type="Material" uid="uid://bc6fq8f7twob7" path="res://assets/materials/colors.tres" id="4"]
+[ext_resource type="PackedScene" uid="uid://cqdoji56j8wm7" path="res://src/scripts/WeaponManager.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://csnt0be0x6q1i" path="res://src/scenes/Muzzle.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://cn4l7meqtcjml" path="res://src/scenes/components/HitBoxComponent.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://cienyeu3yt7mw" path="res://src/scenes/components/PlayerTouchDamagingComponent.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://dml6wd1nx1mc7" path="res://src/scenes/HealthCircle.tscn" id="9"]
+[ext_resource type="Script" path="res://src/scripts/components/HealthComponent.gd" id="10"]
+[ext_resource type="PackedScene" uid="uid://ponk7c53ytpb" path="res://src/scenes/components/FlashEffectComponent.tscn" id="11"]
+[ext_resource type="Texture2D" uid="uid://mp52ugksimnx" path="res://assets/textures/hud/crosshair008.png" id="12"]
+[ext_resource type="FontFile" uid="uid://ynb8gqre0c22" path="res://assets/fonts/easvhs/easvhs.ttf" id="13"]
+[ext_resource type="Script" path="res://src/scripts/AmmoCounter.gd" id="14"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tyqa4"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6b3tu"]
+size = Vector3(0.103326, 0.184095, 0.530144)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nrm3d"]
+size = Vector3(0.106159, 0.182121, 0.318643)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mqqvt"]
+size = Vector3(0.0845201, 0.170653, 0.497356)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xh4jk"]
+size = Vector3(0.112221, 0.160565, 0.463933)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l5xf5"]
+size = Vector3(0.0829487, 0.184307, 0.33098)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ywy1d"]
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mcimi"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="Animation" id="Animation_np74p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/weapon_1/weapon_12/slide:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_unomm"]
+resource_name = "reload"
+length = 0.4
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"func_start_reloading"
+}, {
+"args": [],
+"method": &"func_reload"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ugdh1"]
+resource_name = "shoot"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/weapon_1/weapon_12/slide:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-8.48395e-09, 0, -0.142337), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rq4qm"]
+_data = {
+"RESET": SubResource("Animation_np74p"),
+"reload": SubResource("Animation_unomm"),
+"shoot": SubResource("Animation_ugdh1")
+}
+
+[sub_resource type="QuadMesh" id="QuadMesh_famxi"]
+size = Vector2(2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ruaam"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0.894118, 0.529412, 0.784314)
+albedo_texture = ExtResource("12")
+texture_filter = 2
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="Animation" id="Animation_ypfw6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pm0br"]
+resource_name = "default"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.2, 1.2, 1.2), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dm3ms"]
+_data = {
+"RESET": SubResource("Animation_ypfw6"),
+"default": SubResource("Animation_pm0br")
+}
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1")
+boost_speed_single = 1.0
+boost_speed_multi = 7.7
+max_speed = 12.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 2, -30)
+fov = 30.0
+size = 10.0
+script = ExtResource("2")
+smooth_speed = 3.0
+max_distance_from_player = 3.0
+max_distance_of_lookat_point_from_player = 2.5
+
+[node name="DirectionGuider" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DirectionGuider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.869027)
+visible = false
+mesh = SubResource("BoxMesh_tyqa4")
+
+[node name="GroundRayCast" type="RayCast3D" parent="."]
+enabled = false
+target_position = Vector3(0, -0.5, 0)
+
+[node name="Body" type="RigidBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+collision_layer = 2
+axis_lock_linear_z = true
+center_of_mass_mode = 1
+
+[node name="weapon_1" parent="Body" instance=ExtResource("3")]
+transform = Transform3D(-0.8, 0, -1.20797e-07, 0, 0.8, 0, 1.20797e-07, 0, -0.8, 4.49009e-10, -0.116824, 0.0102721)
+
+[node name="weapon_12" parent="Body/weapon_1" index="0"]
+surface_material_override/0 = ExtResource("4")
+
+[node name="slide" parent="Body/weapon_1/weapon_12" index="0"]
+surface_material_override/0 = ExtResource("4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -6.0169e-09, -0.0131815, -0.0297573)
+shape = SubResource("BoxShape3D_6b3tu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(-1, 8.449e-08, -2.21805e-08, -3.49267e-09, 0.215042, 0.976605, 8.7283e-08, 0.976605, -0.215042, 1.04986e-08, -0.220157, 0.14828)
+shape = SubResource("BoxShape3D_nrm3d")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(-1, 6.9286e-08, -4.10989e-08, 3.12909e-08, 0.804188, 0.594374, 7.4233e-08, 0.594374, -0.804188, -0.00368928, -0.183817, -0.040645)
+shape = SubResource("BoxShape3D_mqqvt")
+
+[node name="WeaponManager" parent="Body" instance=ExtResource("5")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13599e-09, -0.00446237, -0.263012)
+
+[node name="Muzzle" parent="Body" instance=ExtResource("6")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.21822e-09, 0.0047026, -0.267406)
+
+[node name="HitBoxComponent" parent="Body" instance=ExtResource("7")]
+collision_layer = 64
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body/HitBoxComponent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.77764e-10, -0.00938602, -0.0176728)
+shape = SubResource("BoxShape3D_xh4jk")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Body/HitBoxComponent"]
+transform = Transform3D(1, 0, 0, 0, 0.195724, -0.980659, 0, 0.980659, 0.195724, 6.549e-09, -0.214499, 0.146905)
+shape = SubResource("BoxShape3D_l5xf5")
+
+[node name="PlayerTouchDamagingComponent" parent="Body" instance=ExtResource("8")]
+unique_name_in_owner = true
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.0355e-10, -0.101849, -0.00465667)
+shape = SubResource("SphereShape3D_ywy1d")
+touch_force = 10.0
+
+[node name="HealthCircle" parent="Body" instance=ExtResource("9")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, -0.047234, 0)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="."]
+node_a = NodePath("../DirectionGuider")
+node_b = NodePath("../Body")
+linear_limit_x/enabled = false
+linear_limit_y/enabled = false
+linear_limit_z/enabled = false
+angular_limit_x/softness = 0.03
+angular_limit_x/force_limit = 5.0
+angular_limit_y/softness = 0.03
+angular_limit_y/force_limit = 5.0
+angular_limit_z/softness = 0.03
+angular_limit_z/force_limit = 5.0
+
+[node name="JumpBuffer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="JumpCooldown" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="HealthComponent" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("10")
+
+[node name="FlashEffectComponent" parent="." node_paths=PackedStringArray("target_meshes") instance=ExtResource("11")]
+unique_name_in_owner = true
+flash_material_overlay = SubResource("StandardMaterial3D_mcimi")
+max_flash_amount = 0.5
+target_meshes = [NodePath("../Body/weapon_1/weapon_12"), NodePath("../Body/weapon_1/weapon_12/slide")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_rq4qm")
+}
+
+[node name="Crosshair" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="CrossharMain" type="MeshInstance3D" parent="Crosshair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00322437, 0.00987476, 0.00858724)
+mesh = SubResource("QuadMesh_famxi")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_ruaam")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Crosshair/CrossharMain"]
+autoplay = "default"
+libraries = {
+"": SubResource("AnimationLibrary_dm3ms")
+}
+
+[node name="AmmoCounter" type="Label3D" parent="Crosshair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.61523, 0)
+pixel_size = 0.01
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+text = "5"
+font = ExtResource("13")
+script = ExtResource("14")
+low_ammo_color = Color(1, 0.239216, 0.117647, 1)
+
+[connection signal="took_damage" from="HealthComponent" to="FlashEffectComponent" method="flash" flags=18 unbinds=1]
+
+[editable path="Body/weapon_1"]

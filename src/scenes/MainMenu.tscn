@@ -1,0 +1,170 @@
+[gd_scene load_steps=19 format=3 uid="uid://boripxr8i47kv"]
+
+[ext_resource type="Script" path="res://src/scripts/MainMenu.gd" id="1"]
+[ext_resource type="Shader" path="res://src/shaders/vignette.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://c2vkjfradoifg" path="res://assets/textures/hud/white.png" id="3"]
+[ext_resource type="FontFile" uid="uid://ynb8gqre0c22" path="res://assets/fonts/easvhs/easvhs.ttf" id="4"]
+[ext_resource type="Texture2D" uid="uid://vdlix78sjnbx" path="res://assets/textures/custom/rect_1.png" id="5"]
+[ext_resource type="PackedScene" uid="uid://bacar3y7sya17" path="res://src/scenes/SettingPanel.tscn" id="6"]
+[ext_resource type="Texture2D" uid="uid://cv5w14ehxr5ow" path="res://assets/textures/custom/rect_2.png" id="7"]
+[ext_resource type="PackedScene" uid="uid://c56edsu6g0jsj" path="res://src/scenes/LoadingPlaque.tscn" id="8"]
+
+[sub_resource type="Gradient" id="Gradient_85wrs"]
+colors = PackedColorArray(0.455568, 0.664969, 0.38933, 1, 0.249638, 0.351829, 0.573483, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_imgbo"]
+gradient = SubResource("Gradient_85wrs")
+fill_to = Vector2(0.444444, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o57il"]
+shader = ExtResource("2")
+shader_parameter/vignette_intensity = 0.2
+shader_parameter/vignette_opacity = 0.5
+shader_parameter/vignette_rgb = Color(0, 0.643137, 0.447059, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rniny"]
+texture = ExtResource("5")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.109804, 0.219608, 0.227451, 1)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_trd7u"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_gf4fd"]
+offsets = PackedFloat32Array(0, 0.345992, 0.738397, 1)
+colors = PackedColorArray(0.387025, 0.988226, 0.872881, 1, 0.932355, 0.96886, 0.414432, 1, 0.981483, 0.665619, 0.615396, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h77hg"]
+gradient = SubResource("Gradient_gf4fd")
+
+[sub_resource type="Gradient" id="Gradient_klnvj"]
+offsets = PackedFloat32Array(0, 0.261603, 0.687764, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_emw4p"]
+gradient = SubResource("Gradient_klnvj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2yunx"]
+emission_shape = 3
+emission_box_extents = Vector3(600, 1, 1)
+particle_flag_disable_z = true
+direction = Vector3(0, 1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 500.0
+initial_velocity_max = 1000.0
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+orbit_velocity_curve = null
+scale_min = 0.1
+color = Color(1, 1, 1, 0.196078)
+color_ramp = SubResource("GradientTexture1D_emw4p")
+color_initial_ramp = SubResource("GradientTexture1D_h77hg")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_imgbo")
+
+[node name="Vignette" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_o57il")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.0
+offset_top = -107.0
+offset_right = 148.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.278431, 0.486275, 0.505882, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 45
+text = "Pistol Boost"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_right = 48.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_rniny")
+text = "Start"
+
+[node name="QuitButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = 54.0
+offset_right = 48.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_rniny")
+text = "Quit"
+
+[node name="SettingPanel" parent="." instance=ExtResource("6")]
+layout_mode = 1
+
+[node name="Particles" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_trd7u")
+position = Vector2(-195, 360)
+rotation = -1.57079
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_2yunx")
+texture = ExtResource("7")
+lifetime = 2.0
+preprocess = 1.0
+visibility_rect = Rect2(-300, 0, 600, 1000)
+local_coords = true
+
+[node name="LoadingPlaque" parent="." instance=ExtResource("8")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed" flags=18]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed" flags=18]

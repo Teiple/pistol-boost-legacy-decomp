@@ -1,0 +1,188 @@
+[gd_scene load_steps=20 format=3 uid="uid://nuhkna4lrfsa"]
+
+[ext_resource type="Texture2D" uid="uid://ofkxg6e183jv" path="res://assets/textures/custom/circle_3.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dv10p22rxj3dn" path="res://assets/textures/custom/line_1.png" id="2"]
+
+[sub_resource type="Gradient" id="Gradient_8tunf"]
+offsets = PackedFloat32Array(0, 0.130719, 0.764706, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.469589, 0.66719, 0.976709, 1, 0.869281, 0.869281, 0.869281, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_38thx"]
+gradient = SubResource("Gradient_8tunf")
+
+[sub_resource type="Curve" id="Curve_noyh0"]
+_data = [Vector2(0, 0.259786), 0.0, 1.77333, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_p17lf"]
+curve = SubResource("Curve_noyh0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uuyyi"]
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_p17lf")
+color_ramp = SubResource("GradientTexture1D_38thx")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k26u1"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_3au70"]
+material = SubResource("StandardMaterial3D_k26u1")
+
+[sub_resource type="Gradient" id="Gradient_4chq7"]
+offsets = PackedFloat32Array(0, 0.130719, 0.764706, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.469589, 0.66719, 0.976709, 1, 0.869281, 0.869281, 0.869281, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_avjdy"]
+gradient = SubResource("Gradient_4chq7")
+
+[sub_resource type="Curve" id="Curve_3pmf0"]
+_data = [Vector2(0.233333, 0.0604981), 0.0, 0.0, 0, 0, Vector2(0.744444, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_b4jfv"]
+curve = SubResource("Curve_3pmf0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gmaaq"]
+gravity = Vector3(0, 0, 0)
+scale_min = 3.5
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_b4jfv")
+color = Color(1, 1, 1, 0.588235)
+color_ramp = SubResource("GradientTexture1D_avjdy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_306xn"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_lm6ot"]
+material = SubResource("StandardMaterial3D_306xn")
+
+[sub_resource type="Animation" id="Animation_4r74s"]
+resource_name = "default"
+length = 1.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GPUParticles3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"restart"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"queue_free"],
+"method": &"call_deferred"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GPUParticles3D2")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"restart"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_wmmm0"]
+resource_name = "preview"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GPUParticles3D2:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GPUParticles3D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a888c"]
+_data = {
+"default": SubResource("Animation_4r74s"),
+"preview": SubResource("Animation_wmmm0")
+}
+
+[node name="SpawnEffect" type="Node3D"]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+custom_aabb = AABB(-10000, -10000, -10000, 20000, 20000, 20000)
+emitting = false
+amount = 2
+lifetime = 0.5
+one_shot = true
+visibility_aabb = AABB(-1.00001, -1.00001, -1.00001, 2.00002, 2.00002, 2.00002)
+process_material = SubResource("ParticleProcessMaterial_uuyyi")
+draw_pass_1 = SubResource("QuadMesh_3au70")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="."]
+custom_aabb = AABB(-10000, -10000, -10000, 20000, 20000, 20000)
+emitting = false
+amount = 2
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.7
+visibility_aabb = AABB(-1.00001, -1.00001, -1.00001, 2.00002, 2.00002, 2.00002)
+process_material = SubResource("ParticleProcessMaterial_gmaaq")
+draw_pass_1 = SubResource("QuadMesh_lm6ot")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "default"
+libraries = {
+"": SubResource("AnimationLibrary_a888c")
+}

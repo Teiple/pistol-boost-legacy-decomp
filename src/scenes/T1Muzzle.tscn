@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://cl7205leba7pi"]
+
+[ext_resource type="Script" path="res://src/scripts/Muzzle.gd" id="1"]
+
+[sub_resource type="Curve" id="Curve_fghx0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.855645, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_c0j50"]
+curve = SubResource("Curve_fghx0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d60fv"]
+direction = Vector3(0, 0, -1)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_min = 1.7
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_c0j50")
+color = Color(0, 0.890196, 0.690196, 0.784314)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bhnq4"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_ql1o8"]
+material = SubResource("StandardMaterial3D_bhnq4")
+radius = 0.2
+height = 0.4
+radial_segments = 8
+rings = 4
+
+[node name="T1Muzzle" type="Node3D"]
+script = ExtResource("1")
+max_light_energy = 1.0
+
+[node name="MuzzleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0435681)
+light_color = Color(0, 0.713726, 0.482353, 1)
+light_energy = 0.0
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.77636e-15, 0, -0.096337)
+emitting = false
+amount = 1
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_d60fv")
+draw_pass_1 = SubResource("SphereMesh_ql1o8")

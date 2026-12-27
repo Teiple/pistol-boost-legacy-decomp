@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3 uid="uid://bpvlanimw7fii"]
+
+[ext_resource type="Script" path="res://src/scripts/EnemyMarker.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c8qnh24qumsp5" path="res://assets/textures/custom/tex_3.png" id="2"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_df1mm"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oawvp"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_texture = ExtResource("2")
+texture_filter = 2
+billboard_mode = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_mgocr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ffp81"]
+no_depth_test = true
+shading_mode = 0
+
+[node name="EnemyMarker" type="Node"]
+script = ExtResource("1")
+
+[node name="Marker" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("QuadMesh_df1mm")
+surface_material_override/0 = SubResource("StandardMaterial3D_oawvp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Marker"]
+visible = false
+mesh = SubResource("SphereMesh_mgocr")
+surface_material_override/0 = SubResource("StandardMaterial3D_ffp81")
+
+[node name="Marker2" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("QuadMesh_df1mm")
+surface_material_override/0 = SubResource("StandardMaterial3D_oawvp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Marker2"]
+visible = false
+mesh = SubResource("SphereMesh_mgocr")
+surface_material_override/0 = SubResource("StandardMaterial3D_ffp81")
+
+[node name="Marker3" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("QuadMesh_df1mm")
+surface_material_override/0 = SubResource("StandardMaterial3D_oawvp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Marker3"]
+visible = false
+mesh = SubResource("SphereMesh_mgocr")
+surface_material_override/0 = SubResource("StandardMaterial3D_ffp81")
+
+[node name="Marker4" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("QuadMesh_df1mm")
+surface_material_override/0 = SubResource("StandardMaterial3D_oawvp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Marker4"]
+visible = false
+mesh = SubResource("SphereMesh_mgocr")
+surface_material_override/0 = SubResource("StandardMaterial3D_ffp81")
+
+[node name="Marker5" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("QuadMesh_df1mm")
+surface_material_override/0 = SubResource("StandardMaterial3D_oawvp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Marker5"]
+visible = false
+mesh = SubResource("SphereMesh_mgocr")
+surface_material_override/0 = SubResource("StandardMaterial3D_ffp81")

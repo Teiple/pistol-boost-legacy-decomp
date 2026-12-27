@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://djrhmn2jkx3gt"]
+
+[ext_resource type="MeshLibrary" uid="uid://conc8hokb4vsx" path="res://src/mesh_libs/AirbornePathVisual.tres" id="1"]
+[ext_resource type="Script" path="res://src/scripts/ai/D1/AirbornePathSystem.gd" id="2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bmb7u"]
+
+[node name="AirbornePathSystem" type="GridMap"]
+mesh_library = ExtResource("1")
+cell_size = Vector3(0.5, 0.5, 0.5)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+script = ExtResource("2")
+point_dct = {
+Vector3i(-3, 0, 0): {
+"neighbours": [Vector3i(-2, 0, 0), Vector3i(-1, 0, 0)]
+},
+Vector3i(-2, 0, 0): {
+"neighbours": [Vector3i(-3, 0, 0), Vector3i(-1, 0, 0), Vector3i(0, 0, 0)]
+},
+Vector3i(-1, 0, 0): {
+"neighbours": [Vector3i(-3, 0, 0), Vector3i(-2, 0, 0), Vector3i(0, 0, 0), Vector3i(1, 0, 0)]
+},
+Vector3i(0, 0, 0): {
+"neighbours": [Vector3i(-2, 0, 0), Vector3i(-1, 0, 0), Vector3i(1, 0, 0)]
+},
+Vector3i(1, 0, 0): {
+"neighbours": [Vector3i(-1, 0, 0), Vector3i(0, 0, 0)]
+}
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+enabled = false
+shape = SubResource("SphereShape3D_bmb7u")
+target_position = Vector3(-0.5, 0, 0)

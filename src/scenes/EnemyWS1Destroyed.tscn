@@ -1,0 +1,99 @@
+[gd_scene load_steps=8 format=3 uid="uid://c5a5c634dkqig"]
+
+[ext_resource type="Script" path="res://src/scripts/ai/R1/EnemyDestroyed.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://d0bn8610ev2l6" path="res://assets/models/machine_5.glb" id="2"]
+[ext_resource type="Texture2D" uid="uid://d0di453em8rq4" path="res://assets/textures/custom/color_palette.png" id="3"]
+[ext_resource type="Script" path="res://src/scripts/components/DebrisFaderComponent.gd" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hsfhb"]
+resource_local_to_scene = true
+transparency = 1
+depth_draw_mode = 1
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.701961, 0.701961, 0.701961, 1)
+albedo_texture = ExtResource("3")
+roughness = 0.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_o428y"]
+radius = 0.314527
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_udsbx"]
+size = Vector3(0.109739, 0.329552, 0.247049)
+
+[node name="EnemyWS1Destroyed" type="Node3D"]
+script = ExtResource("1")
+
+[node name="machine_5" parent="." instance=ExtResource("2")]
+
+[node name="mesh" parent="machine_5/rig/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_hsfhb")
+
+[node name="pc_body" type="PhysicalBone3D" parent="machine_5/rig/Skeleton3D" index="1"]
+collision_layer = 16
+collision_mask = 17
+bone_name = "body"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="machine_5/rig/Skeleton3D/pc_body"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("SphereShape3D_o428y")
+
+[node name="pc_saw_1" type="PhysicalBone3D" parent="machine_5/rig/Skeleton3D" index="2"]
+transform = Transform3D(1, 2.3839e-07, -2.66056e-10, 1.68587e-07, -0.707107, -0.707107, -1.68587e-07, 0.707107, -0.707107, 3.99953e-16, 0.206487, 0.206487)
+collision_layer = 16
+collision_mask = 17
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.57651e-11, 1.49012e-08, 0.0968557)
+body_offset = Transform3D(1, -2.81375e-11, -2.6607e-10, 4.26326e-14, 0, -1, 2.84217e-14, 1, 0, 5.32907e-15, 0.0968557, -1.49012e-08)
+bone_name = "saw_1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="machine_5/rig/Skeleton3D/pc_saw_1"]
+transform = Transform3D(1, -5.68434e-13, -5.68434e-14, 0, 0, 1, 1.42109e-14, -1, 0, -3.90799e-14, 4.47035e-08, -0.0677063)
+shape = SubResource("BoxShape3D_udsbx")
+
+[node name="pc_saw_2" type="PhysicalBone3D" parent="machine_5/rig/Skeleton3D" index="3"]
+transform = Transform3D(1, 2.38419e-07, -1.42109e-14, 1.68587e-07, -0.707107, 0.707107, 1.68587e-07, -0.707107, -0.707107, 4.52916e-15, -0.206487, 0.206487)
+collision_layer = 16
+collision_mask = 17
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15276e-15, 0, 0.0968556)
+body_offset = Transform3D(1, 0, 1.42109e-14, 0, 0, -1, 0, 1, 0, 1.77636e-15, 0.0968556, 0)
+bone_name = "saw_2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="machine_5/rig/Skeleton3D/pc_saw_2"]
+transform = Transform3D(1, -5.68434e-13, -5.68434e-14, 0, 0, 1, 1.42109e-14, -1, 0, -3.90799e-14, 4.47035e-08, -0.0677063)
+shape = SubResource("BoxShape3D_udsbx")
+
+[node name="pc_saw_3" type="PhysicalBone3D" parent="machine_5/rig/Skeleton3D" index="4"]
+transform = Transform3D(1, 2.38419e-07, -2.66049e-10, -1.68587e-07, 0.707107, 0.707107, 1.68587e-07, -0.707107, 0.707107, 5.94956e-11, -0.206487, -0.206487)
+collision_layer = 16
+collision_mask = 17
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.37282e-11, 4.79307e-25, 0.0968556)
+body_offset = Transform3D(1, 1.27898e-13, -2.6602e-10, 1.42109e-14, 0, -1, 1.42109e-14, 1, 0, 5.94937e-11, 0.0968556, 0)
+bone_name = "saw_3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="machine_5/rig/Skeleton3D/pc_saw_3"]
+transform = Transform3D(1, -5.68434e-13, -5.68434e-14, 0, 0, 1, 1.42109e-14, -1, 0, -3.90799e-14, 4.47035e-08, -0.0677063)
+shape = SubResource("BoxShape3D_udsbx")
+
+[node name="pc_saw_4" type="PhysicalBone3D" parent="machine_5/rig/Skeleton3D" index="5"]
+transform = Transform3D(1, 2.38419e-07, 1.42109e-14, -1.68587e-07, 0.707107, -0.707106, -1.68587e-07, 0.707106, 0.707107, 1.13399e-13, 0.206487, -0.206487)
+collision_layer = 16
+collision_mask = 17
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.87878e-14, -6.70552e-08, 0.0968556)
+body_offset = Transform3D(1, 0, -7.10543e-15, 0, 0, -1, -7.10543e-15, 1, 0, 9.9476e-14, 0.0968556, 6.70552e-08)
+bone_name = "saw_4"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="machine_5/rig/Skeleton3D/pc_saw_4"]
+transform = Transform3D(1, -5.68434e-13, -5.68434e-14, 0, 0, 1, 1.42109e-14, -1, 0, -3.90799e-14, 4.47035e-08, -0.0677063)
+shape = SubResource("BoxShape3D_udsbx")
+
+[node name="Center" type="Marker3D" parent="."]
+unique_name_in_owner = true
+
+[node name="DebrisFaderComponent" type="Node" parent="." node_paths=PackedStringArray("target_meshes")]
+script = ExtResource("4")
+delay_time = 2.0
+fading_time = 2.0
+auto_start = true
+target_meshes = [NodePath("../machine_5/rig/Skeleton3D/mesh")]
+
+[editable path="machine_5"]

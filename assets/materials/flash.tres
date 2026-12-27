@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dgeuqu4xomkmq"]
+
+[resource]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
